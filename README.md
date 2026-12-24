@@ -1,5 +1,7 @@
 # Automated Chip Simulation Pipeline
 
+[Qubit geometry optimization lab](optimization/README.md) · Practice gradient descent and Gauss–Newton with four targets and three adjustable dimensions. The guided notebook runs offline.
+
 This folder is the start of the fully automated loop:
 
 ```text

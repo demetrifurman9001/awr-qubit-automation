@@ -12,3 +12,4 @@
 /.tmp_mpl/
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
