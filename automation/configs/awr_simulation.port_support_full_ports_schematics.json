@@ -1,0 +1,28 @@
+{
+  "extends": "awr_simulation.port_support_full_ports_rebuild.json",
+  "run_id": "qlro_port_support_full_ports_schematics",
+  "awr": {
+    "connection_strategy": "isolated_com",
+    "visible": false,
+    "quit_after_run": false,
+    "new_project_name": "qlro_port_support_full_ports_schematics",
+    "save_as": "awr_project/qlro_port_support_full_ports_schematics_manual.emp"
+  },
+  "schematics": [
+    {
+      "generator": "qlro_full_port_extraction",
+      "replace_existing": true
+    }
+  ],
+  "output_files": [
+    {
+      "generator": "qlro_full_port_touchstone"
+    }
+  ],
+  "execute": {
+    "run_mesh": false,
+    "run_simulation": false,
+    "simulate_output_files": false,
+    "export_data_files": false
+  }
+}

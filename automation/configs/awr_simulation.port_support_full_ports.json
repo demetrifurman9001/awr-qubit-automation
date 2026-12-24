@@ -1,0 +1,177 @@
+{
+  "extends": "awr_simulation.direct_em_debug.json",
+  "run_id": "qlro_port_support_full_ports",
+  "manual_workflow_only": true,
+  "layout": {
+    "cleaned_gds": "../qlro_port_support_probe/layout/qrab_SQUID_auto_CHIP_Draft_cleaned.gds",
+    "port_map_json": "../qlro_port_support_probe/layout/awr_port_map.json"
+  },
+  "awr": {
+    "connection_strategy": "isolated_com",
+    "com_progid": "AWR.MWOffice",
+    "visible": false,
+    "quit_after_run": true,
+    "new_project_name": "qlro_port_support_full_ports",
+    "save_as": "awr_project/qlro_port_support_full_ports_manual.emp"
+  },
+  "template": null,
+  "project_units": {
+    "enabled": true,
+    "require": true,
+    "capacitance": "fF"
+  },
+  "global_definitions": {
+    "enabled": true,
+    "document_name": "Global Definitions",
+    "data_elements": [
+      {
+        "element": "STACKUP",
+        "expected_name": "STACKUP.SUB1",
+        "x": 0,
+        "y": 0,
+        "parameters": {
+          "Name": "SUB1",
+          "DieT": "{1500,0.97,700,1500}",
+          "DieInd": "{0,0,4,0}",
+          "DScale": "{1,1,1,1}",
+          "GndInd": "{0,4}",
+          "GndCond": "{1,1}",
+          "TrcName": "\"Perfect Conductor\"",
+          "T": "{0.25}",
+          "W": "{40}",
+          "MinW": "{0}",
+          "MatInd": "{1}",
+          "TScale": "{1}",
+          "EtchAng": "{0}",
+          "Surf": "{0}",
+          "LTName": "\"Default\"",
+          "LayName": "\"Default\"",
+          "LayInd": "{3}",
+          "LtGInd": "{-1}",
+          "LtUInd": "{-1}",
+          "TrcInd": "{0}",
+          "TrcUInd": "{1}",
+          "TrcGInd": "{1}",
+          "LTFlags": "{0}",
+          "MatName": "{\"Air\", \"Perfect Conductor\", \"Approx Open\", \"Inf WG\", \"Silicon\", \"Aluminum\"}",
+          "MatType": "{1,3,5,6,1,0}",
+          "ErZ": "{1,1,1,1,11.7,1}",
+          "ErX": "{1,1,1,1,11.7,1}",
+          "ErY": "{1,1,1,1,11.7,1}",
+          "UrZ": "{1,1,1,1,1,1}",
+          "UrX": "{1,1,1,1,1,1}",
+          "UrY": "{1,1,1,1,1,1}",
+          "SigmaZ": "{0,1e20,2652519.8938992,0,0,3.78e7}",
+          "SigmaX": "{0,1e20,2652519.8938992,0,0,3.78e7}",
+          "SigmaY": "{0,1e20,2652519.8938992,0,0,3.78e7}",
+          "TanDZ": "{0,0,0,0,0,0}",
+          "TanDX": "{0,0,0,0,0,0}",
+          "TanDY": "{0,0,0,0,0,0}",
+          "TanMZ": "{0,0,0,0,0,0}",
+          "TanMX": "{0,0,0,0,0,0}",
+          "TanMY": "{0,0,0,0,0,0}",
+          "ResSq": "{0,0,377,0,0,0}",
+          "ResF": "{0,0,0,0,0,0}",
+          "React": "{0,0,0,0,0,0}",
+          "LpfName": "\"default.lpf\"",
+          "emMapName": "\"Default\"",
+          "EnableRules": "1",
+          "EnableAutoPort": "0"
+        }
+      },
+      {
+        "element": "CPW_SUB",
+        "expected_name": "CPW_SUB.CPW_SUB1",
+        "x": 1000,
+        "y": 0,
+        "parameters": {
+          "Name": "CPW_SUB1",
+          "Er": "11.7",
+          "H": "700",
+          "T": "0.2",
+          "Rho": "1.2",
+          "Tand": "2e-6",
+          "Hcover": "700",
+          "Hab": "1.6",
+          "Cover": "0",
+          "Gnd": "0",
+          "Er_Nom": "11.7",
+          "H_Nom": "H@ um",
+          "Hcov_Nom": "Hcover@ um",
+          "Hab_Nom": "Hab@ um",
+          "T_Nom": "T@ um"
+        }
+      }
+    ]
+  },
+  "frequency_sweep": {
+    "start_ghz": 2.0,
+    "stop_ghz": 10.0,
+    "step_ghz": 0.01
+  },
+  "simulation_scope": {
+    "mode": "full_port_support",
+    "include_unused_ports": true,
+    "active_positive_ports": [],
+    "include_negative_reference_ports": true
+  },
+  "em_structure": {
+    "initialization": {
+      "enabled": true,
+      "type": "stackup",
+      "type_code": 0,
+      "simulator": "AXIEM",
+      "simulator_code": 0,
+      "global_document": "Global Definitions",
+      "stackup_name": "STACKUP.SUB1",
+      "process_definition": "default.lpf",
+      "em_mapping": "Default"
+    },
+    "metal_patch_source": {
+      "enabled": true,
+      "source": "klayout_port_map",
+      "port_map_json": "../qlro_port_support_probe/layout/awr_port_map.json",
+      "port_map_coordinate_frame": "cell",
+      "filter_to_simulation_scope": false,
+      "default_drawing_layer": "PORT_SUPPORT",
+      "use_process_layers": false,
+      "layer_mapping": "Default",
+      "require_patches": true
+    },
+    "port_source": {
+      "enabled": true,
+      "source": "klayout_port_map",
+      "port_map_json": "../qlro_port_support_probe/layout/awr_port_map.json",
+      "port_map_coordinate_frame": "cell",
+      "filter_to_simulation_scope": false,
+      "target_layer": 3,
+      "require_ports": true
+    },
+    "layer_mapping_setup": {
+      "enabled": true,
+      "mapping_name": "Default",
+      "require": true,
+      "entries": [
+        {"drawing_layer": "1_0", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "2_0", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "3_0", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "30_0", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "Source Drain", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "Gatepad", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "Gate", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "Mesa", "em_layer": 3, "material": "Perfect Conductor", "is_via": false},
+        {"drawing_layer": "PORT_SUPPORT", "em_layer": 3, "material": "Perfect Conductor", "is_via": false}
+      ]
+    }
+  },
+  "schematics": [],
+  "output_files": [],
+  "analysis": {
+    "enabled": false
+  },
+  "execute": {
+    "run_simulation": false,
+    "simulate_output_files": false,
+    "export_data_files": false
+  }
+}

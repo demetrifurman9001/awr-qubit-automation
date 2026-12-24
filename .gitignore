@@ -1,0 +1,14 @@
+# Ignore all contents of data and DXF folders, but keep the folders themselves
+/data/*
+!/data/.gitkeep
+
+/DXF/*
+!/DXF/.gitkeep
+
+# Automation run artifacts and local tool caches
+/automation_runs/
+/automation_tools/
+/demetri_awr_outputs/
+/.tmp_mpl/
+__pycache__/
+*.py[cod]

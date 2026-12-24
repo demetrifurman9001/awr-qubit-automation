@@ -1,0 +1,20 @@
+{
+  "extends": "awr_simulation.port_support_full_ports_axiem.json",
+  "run_id": "qlro_port_support_full_ports_mesh",
+  "awr": {
+    "connection_strategy": "isolated_com",
+    "visible": false,
+    "quit_after_run": true,
+    "new_project_name": "qlro_port_support_full_ports_mesh",
+    "save_as": "awr_project/qlro_port_support_full_ports_mesh_manual.emp"
+  },
+  "execute": {
+    "run_mesh": true,
+    "run_simulation": false,
+    "mesh_before_simulation": true,
+    "require_mesh_before_simulation": true,
+    "require_mesh_artifacts": true,
+    "simulate_output_files": false,
+    "export_data_files": false
+  }
+}

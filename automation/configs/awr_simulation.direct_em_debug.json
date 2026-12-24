@@ -1,0 +1,36 @@
+{
+  "extends": "awr_simulation.example.json",
+  "run_id": "qlro_direct_em_debug",
+  "layout": {
+    "cleaned_gds": "../qlro_klayout_smoke/layout/qrab_SQUID_auto_CHIP_Draft_cleaned.gds"
+  },
+  "template": {
+    "project_path": "../qlro_klayout_smoke/awr_reference/QLRO_Prototype3.emp",
+    "run_project_path": "awr_project/qlro_direct_em_debug.emp",
+    "run_summary_json": "awr_project/template_swap_summary.json",
+    "selected_em_structures": ["QLRO_Prot7"],
+    "target_em_structures": ["QLRO_Prot7"],
+    "target_em_structure": "QLRO_Prot7",
+    "simulate_after_swap": false,
+    "simulation_timeout_s": 900,
+    "simulation_poll_s": 5,
+    "simulation_minimum_wait_s": 10,
+    "simulation_worker_quiet_s": 20,
+    "skip_direct_em_simulation": false,
+    "fallback_to_output_file_simulation": false,
+    "export_after_simulation": false,
+    "clear_temp_results_before_simulation": true,
+    "remove_stale_data_sets_before_simulation": true,
+    "allow_dirty_em_export": false,
+    "hard_exit_after_template_swap": false,
+    "visible": true
+  },
+  "em_structure": {
+    "dataset_name": null
+  },
+  "frequency_sweep": {
+    "start_ghz": 5.0,
+    "stop_ghz": 5.0,
+    "step_ghz": 1.0
+  }
+}

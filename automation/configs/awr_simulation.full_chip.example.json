@@ -1,0 +1,21 @@
+{
+  "extends": "awr_simulation.example.json",
+  "run_id": "qlro_full_chip_awr",
+  "simulation_scope": {
+    "mode": "full_chip",
+    "include_unused_ports": true,
+    "active_positive_ports": [],
+    "include_negative_reference_ports": true,
+    "port_roles": {}
+  },
+  "template": {
+    "port_rebuild": {
+      "filter_to_simulation_scope": false
+    }
+  },
+  "em_structure": {
+    "port_source": {
+      "filter_to_simulation_scope": false
+    }
+  }
+}

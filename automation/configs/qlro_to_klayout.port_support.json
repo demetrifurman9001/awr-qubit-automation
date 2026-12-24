@@ -1,0 +1,133 @@
+{
+  "run_id": "qlro_port_support_probe",
+  "geometry": {
+    "source": "qlro_bus_resonator",
+    "qlro": {
+      "source_py": "qrab(SQUID)/QLRO_bus_resonator_port_support.py",
+      "class_name": "QLRO_bus_resonator",
+      "parameter_json": "qrab(SQUID)/QLRO_bus_resonator.json",
+      "chip_id": "Draft",
+      "wafer_name": "qrab_SQUID_auto",
+      "chip_width_um": 5000,
+      "chip_height_um": 5000,
+      "padding_um": 2500,
+      "saw_width_um": 200,
+      "layer": "BUSMAIN",
+      "layers": [
+        ["BASEMETAL", 4],
+        ["BUSMAIN", 3],
+        ["WIRE_BOND_PAD", 2],
+        ["JUNCTION_SQUID", 1],
+        ["UNDERCUT_SQUID", 6],
+        ["SEB1", 5],
+        ["BUSRES", 7],
+        ["qubits", 8],
+        ["PORT_SUPPORT", 30]
+      ],
+      "parameter_overrides": {}
+    }
+  },
+  "outputs": {
+    "run_root": "automation_runs",
+    "layout_subdir": "layout"
+  },
+  "klayout": {
+    "enabled": true,
+    "executable": "klayout",
+    "flatten": true,
+    "delete_empty_layers": true,
+    "airbridges": {
+      "include_in_awr": false,
+      "layers": [
+        {"name": "TETHER"},
+        {"name": "BRIDGE"}
+      ]
+    },
+    "port_map": {
+      "enabled": false,
+      "output_json": "awr_port_map.json",
+      "default_layer": 3,
+      "coordinate_frame": "cell",
+      "default_drawing_layer": "3_0",
+      "require_ports": false,
+      "metal_patches": [],
+      "marker_metal_patches": [],
+      "ports": [],
+      "marker_ports": []
+    },
+    "layer_policy": {
+      "mode": "remove",
+      "layers": [
+        {"name": "JUNCTION_SQUID"},
+        {"name": "UNDERCUT_SQUID"},
+        {"name": "WIRE_BOND_PAD"},
+        {"name": "WIREBOND_PADS"}
+      ]
+    },
+    "boolean_operations": [
+      {
+        "operation": "subtract",
+        "target_layer": {"name": "FRAME"},
+        "tool_layer": {"name": "BUSMAIN"},
+        "output_layer": {"name": "FRAME"},
+        "replace_output_layer": true,
+        "delete_tool_layer": true
+      }
+    ],
+    "polygon_breaks": [
+      {
+        "layer": {"name": "FRAME"},
+        "max_vertex_count": 200,
+        "max_area_ratio": 10,
+        "merge_before": true,
+        "replace_layer": true
+      },
+      {
+        "layer": {"name": "BUSRES"},
+        "max_vertex_count": 200,
+        "max_area_ratio": 10,
+        "merge_before": true,
+        "replace_layer": true,
+        "optional": true
+      },
+      {
+        "layer": {"name": "SEB1"},
+        "max_vertex_count": 200,
+        "max_area_ratio": 10,
+        "merge_before": true,
+        "replace_layer": true,
+        "optional": true
+      },
+      {
+        "layer": {"name": "PORT_SUPPORT"},
+        "max_vertex_count": 200,
+        "max_area_ratio": 10,
+        "merge_before": false,
+        "replace_layer": true,
+        "optional": true
+      },
+      {
+        "layer": {"name": "qbits"},
+        "max_vertex_count": 200,
+        "max_area_ratio": 10,
+        "merge_before": true,
+        "replace_layer": true,
+        "optional": true
+      },
+      {
+        "layer": {"name": "qubits"},
+        "max_vertex_count": 200,
+        "max_area_ratio": 10,
+        "merge_before": true,
+        "replace_layer": true,
+        "optional": true
+      }
+    ],
+    "final_layer_policy": {
+      "mode": "remove",
+      "layers": [
+        {"name": "BUSMAIN"}
+      ]
+    }
+  }
+}

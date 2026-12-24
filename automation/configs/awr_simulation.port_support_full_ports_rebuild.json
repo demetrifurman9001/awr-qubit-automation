@@ -1,0 +1,55 @@
+{
+  "extends": "awr_simulation.port_support_full_ports.json",
+  "run_id": "qlro_port_support_full_ports_rebuild",
+  "awr": {
+    "connection_strategy": "isolated_com",
+    "com_fallback_progids": ["AWR.MWOffice.Server"],
+    "executable": "C:/Program Files (x86)/AWR/AWRDE/19/MWOffice.exe",
+    "visible": false,
+    "quit_after_run": true,
+    "new_project_name": "qlro_port_support_full_ports_rebuild_ff",
+    "save_as": "awr_project/qlro_port_support_full_ports_rebuild_ff_manual.emp"
+  },
+  "schematics": [
+    {
+      "generator": "qlro_full_port_extraction",
+      "replace_existing": true
+    }
+  ],
+  "output_files": [
+    {
+      "generator": "qlro_full_port_touchstone",
+      "write_into_project_data_files": false
+    }
+  ],
+  "frequency_sweep": {
+    "start_ghz": 5.0,
+    "stop_ghz": 8.0,
+    "step_ghz": 0.01
+  },
+  "analysis": {
+    "enabled": true,
+    "Ej_GHz": 10,
+    "base_dir": "awr_outputs",
+    "files": {
+      "q_file": "LE_Transmon_Caps.y12p",
+      "r_file": "LE_RR_Cap.y12p",
+      "qr_file": "LE_Transmon_Readout_Coupling_1.y20p"
+    },
+    "qubit_port": 1,
+    "resonator_port": 1,
+    "coupling_ports": [1, 11],
+    "qubit_range": "qubit",
+    "resonator_range": "readout",
+    "coupling_range": "qubit",
+    "resonator_role": "readout"
+  },
+  "execute": {
+    "run_mesh": false,
+    "mesh_before_simulation": false,
+    "em_mesh": {
+      "max_aspect_ratio": 100
+    }
+  },
+  "template": null
+}

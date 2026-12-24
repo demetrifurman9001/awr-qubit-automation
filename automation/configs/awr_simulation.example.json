@@ -1,0 +1,495 @@
+{
+  "run_id": "qlro_klayout_smoke",
+  "layout": {
+    "cleaned_gds": "layout/qrab_SQUID_auto_CHIP_Draft_cleaned.gds",
+    "port_map_json": "layout/awr_port_map.json"
+  },
+  "outputs": {
+    "run_root": "automation_runs",
+    "awr_outputs_dir": "awr_outputs"
+  },
+  "awr": {
+    "root": "C:\\Program Files (x86)\\AWR\\AWRDE\\19",
+    "pyawr_path": "C:\\Program Files (x86)\\AWR\\AWRDE\\19\\python\\packages",
+    "executable": "C:\\Program Files (x86)\\AWR\\AWRDE\\19\\MWOffice.exe",
+    "com_progid": "AWR.MWOffice.Server",
+    "com_fallback_progids": [],
+    "connection_strategy": "direct_pyawr",
+    "allow_attach_existing": false,
+    "quit_after_run": false,
+    "launch_if_needed": true,
+    "startup_wait_s": 30,
+    "new_project_name": "qlro_awr_auto",
+    "project_path": null,
+    "save_as": "qlro_awr_auto.emp"
+  },
+  "template": {
+    "project_path": "awr_reference/QLRO_Prototype3.emp",
+    "selected_em_structures": ["QLRO_Prot7", "QLRO_Prot64"],
+    "target_em_structures": ["QLRO_Prot7", "QLRO_Prot64"],
+    "target_em_structure": "QLRO_Prot7",
+    "em_structure_placements": {
+      "QLRO_Prot7": {
+        "x_um": 0,
+        "y_um": 0,
+        "rotation_deg": 0,
+        "flipped": false
+      },
+      "QLRO_Prot64": {
+        "x_um": -7516,
+        "y_um": -744,
+        "rotation_deg": 0,
+        "flipped": false
+      }
+    },
+    "run_project_path": "awr_project/qlro_awr_auto.emp",
+    "run_summary_json": "awr_project/template_swap_summary.json",
+    "replacement_library_name": "AUTO_CLEANED_LAYOUT",
+    "replacement_cell_name": "TOP",
+    "remap_replacement_em_layers": true,
+    "replacement_em_layer_mapping_names": ["Default"],
+    "replacement_em_layer_remaps": [
+      {
+        "drawing_layer": "1_0",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "2_0",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "3_0",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "4_0",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "30_0",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "Source Drain",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "Gatepad",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "Gate",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "Mesa",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      },
+      {
+        "drawing_layer": "PORT_SUPPORT",
+        "em_layer": 3,
+        "material": "Perfect Conductor",
+        "is_via": false
+      }
+    ],
+    "require_replacement_em_layer_remap": false,
+    "repair_em_port_layers": true,
+    "em_port_layer": 3,
+    "em_property_overrides": {
+      "UseProjectFrequencies": true
+    },
+    "port_rebuild": {
+      "enabled": true,
+      "source": "klayout_port_map",
+      "port_map_json": "layout/awr_port_map.json",
+      "port_map_coordinate_frame": "cell",
+      "filter_to_simulation_scope": true,
+      "remove_existing_ports": true,
+      "target_layer": 3,
+      "require_ports": true,
+      "preserve_existing_layers": false
+    },
+    "metal_patch_rebuild": {
+      "enabled": false,
+      "source": "klayout_port_map",
+      "port_map_json": "layout/awr_port_map.json",
+      "port_map_coordinate_frame": "cell",
+      "default_drawing_layer": "PORT_SUPPORT",
+      "use_process_layers": false,
+      "layer_mapping": "",
+      "require_patches": false
+    },
+    "repair_all_em_port_layers": false,
+    "require_em_port_layer_repair": true,
+    "delete_old_layout_substrings": ["EM Layer=0", "EM Layer=3"],
+    "delete_old_layout_categories": [
+      "em_layer_0_layout",
+      "em_layer_3_patches",
+      "cell_instances",
+      "other"
+    ],
+    "keep_old_layout_substrings": ["Element: PORT."],
+    "keep_old_layout_categories": ["port_elements", "enclosures"],
+    "simulate_after_swap": false,
+    "simulation_timeout_s": 7200,
+    "simulation_poll_s": 5,
+    "simulation_minimum_wait_s": 10,
+    "simulation_worker_quiet_s": 20,
+    "prefer_wait_for_async_task": false,
+    "em_mesh": {
+      "use_project_options": false,
+      "edge_meshing": false,
+      "decimation": 4,
+      "decimation_options": 0,
+      "max_aspect_ratio": 20
+    },
+    "em_option_overrides": {
+      "Mesh_meshDensity": 3,
+      "eMCO_DO_USE_ABS_DIMS": true,
+      "eMCO_MESH_MIN_EDGE_DIM": 0.000001,
+      "eMCO_MESH_MIN_FEATURE_DIM": 0.0000002
+    },
+    "export_after_simulation": true,
+    "skip_direct_em_simulation": false,
+    "fallback_to_output_file_simulation": false,
+    "allow_failed_em_simulation_export": false,
+    "allow_dirty_em_export": false,
+    "clear_temp_results_before_simulation": true,
+    "remove_stale_data_sets_before_simulation": true,
+    "run_export_data_dir": "awr_outputs",
+    "inspect_output_json": "awr_reference/QLRO_Prototype3_template_inspection.json",
+    "export_data_dir": "awr_outputs_from_gold_template",
+    "also_write_data_as_text": false,
+    "close_awr_after_template_swap": false,
+    "hard_exit_after_template_swap": true,
+    "visible": false
+  },
+  "project_units": {
+    "enabled": true,
+    "require": true,
+    "capacitance": "fF"
+  },
+  "global_definitions": {
+    "enabled": true,
+    "document_name": "Global Definitions",
+    "data_elements": [
+      {
+        "element": "STACKUP",
+        "expected_name": "STACKUP.SUB1",
+        "x": 0,
+        "y": 0,
+        "parameters": {
+          "Name": "SUB1",
+          "DieT": "{1500,0.97,700,1500}",
+          "DieInd": "{0,0,4,0}",
+          "DScale": "{1,1,1,1}",
+          "GndInd": "{0,4}",
+          "GndCond": "{1,1}",
+          "TrcName": "\"Perfect Conductor\"",
+          "T": "{0.25}",
+          "W": "{40}",
+          "MinW": "{0}",
+          "MatInd": "{1}",
+          "TScale": "{1}",
+          "EtchAng": "{0}",
+          "Surf": "{0}",
+          "LTName": "\"Default\"",
+          "LayName": "\"Default\"",
+          "LayInd": "{3}",
+          "LtGInd": "{-1}",
+          "LtUInd": "{-1}",
+          "TrcInd": "{0}",
+          "TrcUInd": "{1}",
+          "TrcGInd": "{1}",
+          "LTFlags": "{0}",
+          "MatName": "{\"Air\", \"Perfect Conductor\", \"Approx Open\", \"Inf WG\", \"Silicon\", \"Aluminum\"}",
+          "MatType": "{1,3,5,6,1,0}",
+          "ErZ": "{1,1,1,1,11.7,1}",
+          "ErX": "{1,1,1,1,11.7,1}",
+          "ErY": "{1,1,1,1,11.7,1}",
+          "UrZ": "{1,1,1,1,1,1}",
+          "UrX": "{1,1,1,1,1,1}",
+          "UrY": "{1,1,1,1,1,1}",
+          "SigmaZ": "{0,1e20,2652519.8938992,0,0,3.78e7}",
+          "SigmaX": "{0,1e20,2652519.8938992,0,0,3.78e7}",
+          "SigmaY": "{0,1e20,2652519.8938992,0,0,3.78e7}",
+          "TanDZ": "{0,0,0,0,0,0}",
+          "TanDX": "{0,0,0,0,0,0}",
+          "TanDY": "{0,0,0,0,0,0}",
+          "TanMZ": "{0,0,0,0,0,0}",
+          "TanMX": "{0,0,0,0,0,0}",
+          "TanMY": "{0,0,0,0,0,0}",
+          "ResSq": "{0,0,377,0,0,0}",
+          "ResF": "{0,0,0,0,0,0}",
+          "React": "{0,0,0,0,0,0}",
+          "LpfName": "\"default.lpf\"",
+          "emMapName": "\"Default\"",
+          "EnableRules": "1",
+          "EnableAutoPort": "0"
+        }
+      },
+      {
+        "element": "CPW_SUB",
+        "expected_name": "CPW_SUB.CPW_SUB1",
+        "x": 1000,
+        "y": 0,
+        "parameters": {
+          "Name": "CPW_SUB1",
+          "Er": "11.7",
+          "H": "700",
+          "T": "0.2",
+          "Rho": "1.2",
+          "Tand": "2e-6",
+          "Hcover": "700",
+          "Hab": "1.6",
+          "Cover": "0",
+          "Gnd": "0",
+          "Er_Nom": "11.7",
+          "H_Nom": "H@ um",
+          "Hcov_Nom": "Hcover@ um",
+          "Hab_Nom": "Hab@ um",
+          "T_Nom": "T@ um"
+        }
+      }
+    ]
+  },
+  "frequency_sweep": {
+    "start_ghz": 2.0,
+    "stop_ghz": 10.0,
+    "step_ghz": 0.01
+  },
+  "simulation_scope": {
+    "mode": "single_leftmost_qubit",
+    "include_unused_ports": false,
+    "active_positive_ports": [1, 2, 3, 4, 5],
+    "include_negative_reference_ports": true,
+    "port_roles": {
+      "1": "leftmost qubit",
+      "2": "readout resonator corresponding to qubit 1",
+      "3": "feedline left side",
+      "4": "feedline right side",
+      "5": "bus resonator"
+    }
+  },
+  "em_structure": {
+    "name": "EM_Structure",
+    "simulator": "AXIEM_async",
+    "simulator_code": 0,
+    "dataset_name": null,
+    "initialization": {
+      "enabled": true,
+      "type": "stackup",
+      "type_code": 0,
+      "simulator": "AXIEM",
+      "simulator_code": 0,
+      "global_document": "Global Definitions",
+      "stackup_name": "STACKUP.SUB1",
+      "process_definition": "default.lpf",
+      "em_mapping": "Default"
+    },
+    "placement": {
+      "cell_library_name": "cleaned_layout",
+      "cell_name": "TOP",
+      "x_um": 0,
+      "y_um": 0,
+      "rotation_deg": 0,
+      "flipped": false
+    },
+    "enclosure": {
+      "x_grid_um": 0.1,
+      "y_grid_um": 0.1
+    },
+    "mesh": {},
+    "metal_patch_source": {
+      "enabled": true,
+      "source": "klayout_port_map",
+      "port_map_json": "layout/awr_port_map.json",
+      "port_map_coordinate_frame": "cell",
+      "default_drawing_layer": "PORT_SUPPORT",
+      "use_process_layers": false,
+      "layer_mapping": "",
+      "require_patches": false
+    },
+    "port_source": {
+      "enabled": true,
+      "source": "klayout_port_map",
+      "port_map_json": "layout/awr_port_map.json",
+      "port_map_coordinate_frame": "cell",
+      "filter_to_simulation_scope": true,
+      "target_layer": 3,
+      "require_ports": true
+    },
+    "port_defaults": {
+      "type": "edge",
+      "port_type": "None",
+      "layer": 3,
+      "impedance_ohm": 50,
+      "impedance_imag_ohm": 0,
+      "deembed": true,
+      "reference_plane_um": 0,
+      "excitation_real": 1,
+      "excitation_imag": 0,
+      "excitation_port": true,
+      "relative_power_dbm": 0,
+      "phase_deg": 0
+    },
+    "layer_mapping_setup": {
+      "enabled": true,
+      "mapping_name": "Default",
+      "require": true,
+      "entries": [
+        {
+          "drawing_layer": "1_0",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "2_0",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "3_0",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "4_0",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "30_0",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "Source Drain",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "Gatepad",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "Gate",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "Mesa",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        },
+        {
+          "drawing_layer": "PORT_SUPPORT",
+          "em_layer": 3,
+          "material": "Perfect Conductor",
+          "is_via": false
+        }
+      ]
+    },
+    "metal_patch_groups": [
+      {
+        "name": "seb1_qubit_caps",
+        "drawing_layer": "EM_LAYER_3",
+        "em_layer": 3,
+        "material": "PEC",
+        "rectangles_um": []
+      },
+      {
+        "name": "bus_resonator_base_patches",
+        "drawing_layer": "EM_LAYER_3",
+        "em_layer": 3,
+        "material": "PEC",
+        "rectangles_um": []
+      },
+      {
+        "name": "feedline_patches",
+        "drawing_layer": "EM_LAYER_3",
+        "em_layer": 3,
+        "material": "PEC",
+        "rectangles_um": []
+      }
+    ],
+    "ports": []
+  },
+  "schematics": [
+    {"name": "BBOX", "source": "EM_Structure", "scope": "single_leftmost_qubit"},
+    {"name": "Bullshit_check", "source": "EM_Structure", "scope": "single_leftmost_qubit"},
+    {"name": "LE_Bus_Cap", "source": "EM_Structure", "scope": "single_leftmost_qubit"},
+    {"name": "LE_Transmon_Bus_Coupling", "source": "EM_Structure", "scope": "single_leftmost_qubit"},
+    {"name": "LE_Transmon_Cap", "source": "EM_Structure", "scope": "single_leftmost_qubit"},
+    {"name": "LE_Transmon_Readout_Coupling", "source": "EM_Structure", "scope": "single_leftmost_qubit"},
+    {"name": "Readout_resonators", "source": "EM_Structure", "scope": "single_leftmost_qubit"},
+    {"name": "S12", "source": "EM_Structure", "scope": "single_leftmost_qubit"}
+  ],
+  "output_files": [
+    {
+      "generator": "qlro_full_port_touchstone",
+      "write_into_project_data_files": false
+    }
+  ],
+  "analysis": {
+    "enabled": true,
+    "Ej_GHz": 10,
+    "base_dir": "awr_outputs",
+    "files": {
+      "q_file": "LE_Transmon_Caps.y12p",
+      "r_file": "LE_RR_Cap.y12p",
+      "qr_file": "LE_Transmon_Readout_Coupling_1.y20p"
+    },
+    "qubit_port": 1,
+    "resonator_port": 1,
+    "coupling_ports": [1, 11],
+    "qubit_range": "qubit",
+    "resonator_range": "readout",
+    "coupling_range": "qubit",
+    "resonator_role": "readout"
+  },
+  "execute": {
+    "run_simulation": true,
+    "force_resimulate": true,
+    "require_excitation_ports": true,
+    "simulation_timeout_s": 7200,
+    "simulation_poll_s": 5,
+    "prefer_wait_for_async_task": false,
+    "monitor_worker_processes": true,
+    "require_no_cell_instances": true,
+    "require_no_em_layer_0_geometry": true,
+    "require_clean_after_simulation": true,
+    "remove_existing_output_files": true,
+    "simulate_output_files": true,
+    "export_data_files": true,
+    "also_write_data_as_text": false
+  }
+}

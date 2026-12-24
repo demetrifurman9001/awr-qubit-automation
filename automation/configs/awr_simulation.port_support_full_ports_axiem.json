@@ -1,0 +1,75 @@
+{
+  "extends": "awr_simulation.port_support_full_ports_rebuild.json",
+  "run_id": "qlro_port_support_full_ports_axiem",
+  "awr": {
+    "connection_strategy": "isolated_com",
+    "visible": false,
+    "quit_after_run": true,
+    "new_project_name": "qlro_port_support_full_ports_axiem",
+    "save_as": "awr_project/qlro_port_support_full_ports_axiem_manual.emp"
+  },
+  "em_structure": {
+    "dataset_name": "EM_Sim_DS0",
+    "enclosure": {
+      "x_grid_um": 0.5,
+      "y_grid_um": 0.5,
+      "require": true,
+      "grid_tolerance_um": 0.001
+    }
+  },
+  "execute": {
+    "run_simulation": true,
+    "force_resimulate": true,
+    "require_force_resimulate": false,
+    "require_em_option_overrides": true,
+    "mesh_before_simulation": true,
+    "require_mesh_before_simulation": true,
+    "require_mesh_artifacts": true,
+    "require_excitation_ports": true,
+    "simulation_timeout_s": 7200,
+    "simulation_poll_s": 5,
+    "simulation_minimum_wait_s": 10,
+    "simulation_worker_quiet_s": 20,
+    "prefer_wait_for_async_task": false,
+    "monitor_worker_processes": true,
+    "accept_clean_em_state_as_done": true,
+    "require_clean_after_simulation": true,
+    "require_simulation_artifacts": true,
+    "require_recent_dsf": true,
+    "simulate_output_files": false,
+    "export_data_files": false,
+    "em_mesh": {
+      "use_project_options": false,
+      "edge_meshing": false,
+      "decimation": 4,
+      "decimation_options": 0,
+      "max_aspect_ratio": 100
+    },
+    "em_property_overrides": {
+      "UseProjectFrequencies": true
+    },
+    "em_option_overrides": {
+      "Mesh_meshDensity": 3,
+      "eMCO_DO_USE_ABS_DIMS": true,
+      "eMCO_MESH_MIN_EDGE_DIM": 0.000001,
+      "eMCO_MESH_MIN_FEATURE_DIM": 0.0000002
+    },
+    "em_property_snapshot_names": [
+      "UseProjectFrequencies",
+      "UseProjectOptions"
+    ],
+    "em_option_snapshot_names": [
+      "eAX_meshEdgeMeshing",
+      "eAX_meshDecimation",
+      "eAX_MESH_DECIMATION_OPTIONS",
+      "eAX_meshMaxAspectRatio",
+      "eMCO_MESH_MIN_EDGE_RATIO",
+      "eMCO_MESH_MIN_FEATURE_RATIO",
+      "eMCO_DO_USE_ABS_DIMS",
+      "eMCO_MESH_MIN_EDGE_DIM",
+      "eMCO_MESH_MIN_FEATURE_DIM",
+      "MeshOptions:meshDensity",
+      "Mesh_meshDensity"
+    ]
+  }
+}

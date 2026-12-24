@@ -1,0 +1,30 @@
+{
+  "extends": "awr_simulation.port_support_full_ports_axiem.json",
+  "run_id": "qlro_port_support_full_ports_touchstones",
+  "awr": {
+    "connection_strategy": "isolated_com",
+    "visible": false,
+    "quit_after_run": false,
+    "new_project_name": "qlro_port_support_full_ports_touchstones",
+    "save_as": "awr_project/qlro_port_support_full_ports_touchstones_manual.emp"
+  },
+  "schematics": [
+    {
+      "generator": "qlro_full_port_extraction",
+      "replace_existing": true
+    }
+  ],
+  "output_files": [
+    {
+      "generator": "qlro_full_port_touchstone",
+      "write_into_project_data_files": false
+    }
+  ],
+  "execute": {
+    "require_mesh_artifacts": false,
+    "require_simulation_artifacts": false,
+    "require_recent_dsf": true,
+    "simulate_output_files": true,
+    "export_data_files": true
+  }
+}

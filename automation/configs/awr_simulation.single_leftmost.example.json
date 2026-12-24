@@ -1,0 +1,22 @@
+{
+  "extends": "awr_simulation.example.json",
+  "run_id": "qlro_single_leftmost_awr",
+  "simulation_scope": {
+    "mode": "single_leftmost_qubit",
+    "include_unused_ports": false,
+    "active_positive_ports": [1, 2, 3, 4, 5],
+    "include_negative_reference_ports": true,
+    "port_roles": {
+      "1": "leftmost qubit",
+      "2": "readout resonator corresponding to qubit 1",
+      "3": "feedline left side",
+      "4": "feedline right side",
+      "5": "bus resonator"
+    }
+  },
+  "em_structure": {
+    "port_source": {
+      "filter_to_simulation_scope": true
+    }
+  }
+}
