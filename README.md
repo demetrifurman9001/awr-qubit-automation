@@ -1,8 +1,33 @@
-# Automated Chip Simulation Pipeline
+# Qubit geometry optimization with KLayout and Cadence AWR
 
-[Qubit geometry optimization lab](optimization/README.md) · Practice gradient descent and Gauss–Newton with four targets and three adjustable dimensions. The guided notebook runs offline.
+This project searches for a superconducting qubit layout that meets four targets. It adjusts a capacitor length, a readout bend radius and an inductive coupling width, then compares predicted qubit frequency, readout frequency, signed dispersive shift and linewidth against their tolerances.
 
-This folder is the start of the fully automated loop:
+[Run guide](optimization/README.md) · [Executed notebook](optimization/geometry_lab.ipynb) · [NumPy solvers](optimization/solvers.py) · [AWR integration](optimization/run.py)
+
+## Compare the optimizers
+
+```powershell
+python -m pip install -r optimization/requirements.txt
+python -m optimization.run
+python -m unittest discover -s optimization
+```
+
+The default command uses a deterministic synthetic model and requires no AWR license. The two methods share a weighted nonlinear least-squares objective, normalized geometry bounds, finite-difference Jacobians and backtracking.
+
+| Synthetic benchmark | Accepted steps | Model evaluations | All four targets within tolerance |
+|---|---:|---:|---|
+| Projected gradient descent | 52 | 371 | Yes |
+| Gauss–Newton | 4 | 35 | Yes |
+
+![Synthetic loss versus accepted steps for projected gradient descent and Gauss–Newton](optimization/convergence.png)
+
+Both methods recovered the planted geometry of **465, 52.75 and 256.25 µm** from a start of 460, 53.15 and 255 µm. Counts include derivative probes and rejected trial points. These results describe the example polynomial only. They provide no estimate of AXIEM runtime or real-device performance.
+
+## Simulation workflow
+
+With the AWR backend enabled, every model evaluation creates an isolated run directory. The runner generates geometry, launches the existing chip simulation pipeline and reads the windowed analysis after the subprocess succeeds. The [optimization guide](optimization/README.md) covers the required settings, unit conventions and verification steps. Layout generation and AWR planning have been exercised locally. The full optimization loop with live EM solves remains unverified.
+
+The original [automation documentation](automation/README.md) is included below.
 
 ```text
 design parameters JSON

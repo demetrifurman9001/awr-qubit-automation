@@ -1,9 +1,11 @@
-"""Forward models and file I/O for the exercises. No optimizer lives here."""
+"""Geometry mapping, synthetic model and QLRO configuration files."""
 import json
 from pathlib import Path
 from uuid import uuid4
 
 import numpy as np
+
+from .solvers import BudgetExceeded
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIGS = ROOT / "automation" / "configs"
@@ -65,7 +67,7 @@ class CountCalls:
 
     def __call__(self, x):
         if self.calls >= self.budget:
-            raise RuntimeError("Evaluation budget exhausted.")
+            raise BudgetExceeded("Evaluation budget exhausted.")
         self.calls += 1
         return self.model(x)
 

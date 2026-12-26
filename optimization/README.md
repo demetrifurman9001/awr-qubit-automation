@@ -1,24 +1,51 @@
-# Qubit geometry optimization lab
+# Qubit geometry optimization
 
-Open [geometry_lab.ipynb](geometry_lab.ipynb) in VS Code or Jupyter. Select a Python kernel with NumPy and Matplotlib. Press **Shift + Enter** to run one cell at a time. In section 1, run the examples and change just the marked numbers in **TRY IT** cells. The first **YOUR CODE** cell is in section 2. Run each **CHECK** cell unchanged after writing the function above it.
-
-From the repository root, a fresh environment can use
+[Open the executed notebook](geometry_lab.ipynb) to review each numerical step, the checks and three plots. Choose a Python kernel with NumPy and Matplotlib installed. The notebook runs offline. All commands below start in the repository root with Python 3.10 or later.
 
 ```powershell
-python -m pip install numpy matplotlib jupyterlab
-python -m jupyter lab optimization/geometry_lab.ipynb
+python -m pip install -r optimization/requirements.txt
+python -m optimization.run --output automation_runs/comparison.json
+python -m optimization.run --method gauss-newton --damping 0.1
+python -m optimization.run --method gradient-descent --alpha 0.01
+python -m unittest discover -s optimization -v
 ```
 
-## What to build
+## How the search works
 
-Implement a scaled residual, scalar loss, finite-difference Jacobian, gradient and both optimizers. Each solver takes a residual function and a normalized starting geometry. The supplied checks use small problems where you can verify a step on paper. [lab.py](lab.py) provides a synthetic response, a call counter, geometry conversion and AWR file handling. The example coefficients, targets, search limits and tolerances are for practice only.
+The QLRO parameter file supplies three starting lengths for device 1. A normalized point $x$ in $[-1,1]^3$ maps to physical dimensions through a shift and a scale.
 
-Record the final geometry in µm and fill in the table after section 7. A solver can reduce total loss while making one metric worse. Use the largest absolute scaled error to check whether all four targets are within tolerance.
+| Geometry field | Start (µm) | Scale (µm) |
+|---|---:|---:|
+| Qubit capacitor length | 460 | 10 |
+| Readout radius | 53.15 | 1 |
+| Inductive coupling width | 255 | 5 |
 
-| Method | Steps | Model calls | Final loss | Largest absolute scaled error | Stop reason |
-|---|---:|---:|---:|---:|---|
-| Gradient descent | | | | | |
-| Gauss–Newton | | | | | |
+Each model evaluation returns four measurements in the order shown below. These targets and tolerances define the **synthetic** benchmark.
+
+| Output | Target | Tolerance |
+|---|---:|---:|
+| Qubit frequency (GHz) | 3.77575 | 0.010 |
+| Readout frequency (GHz) | 7.03492 | 0.020 |
+| Project chi (kHz) | −603.875 | 25 |
+| Estimated κ/(2π) (MHz) | 2.727375 | 0.1 |
+
+The objective is $L=\tfrac12\sum_i r_i^2$ with $r_i=(F_i(x)-t_i)/s_i$. An error of one tolerance has equal weight in all four components. A design passes when every absolute residual is at most one. Stopping and passing are reported separately.
+
+[solvers.py](solvers.py) estimates the Jacobian by central differences with one-sided probes at the bounds. Projected gradient descent steps along $-J^T r$. Gauss–Newton solves a linear least-squares problem on free coordinates using `numpy.linalg.lstsq`. Optional damping adds a quadratic step penalty. Both methods apply a backtracking line search to the projected step. If a Gauss–Newton step fails, the solver tries a gradient step.
+
+The offline defaults use a normalized difference step of 0.0001, zero damping, initial gradient step 0.02, projected gradient tolerance 1e-7, up to 80 iterations and 1,000 model calls per method. The JSON report includes the accepted normalized points, dimensions, measurements, residuals and loss. The [tests](test_solvers.py) cover the planted solution, boundary and rank-deficient cases, an infeasible target, failed simulations and the evaluation budget.
+
+## Running with real simulations
+
+Use the Python interpreter configured for the [AWR pipeline](../automation/README.md). The offline requirements cover only the numerical comparison. For real runs, verify KLayout, AWR, AXIEM, the Python COM bridge, geometry dependencies and the windowed analysis environment. First run the single-candidate checks below.
+
+The following command shows the interface with **illustrative numbers**. It starts real simulations. Replace the targets, tolerances and difference step with validated values before using it. The budget caps full pipeline invocations, including perturbations and rejected points. An interior baseline, one central Jacobian and one trial step can already consume eight calls.
+
+```powershell
+python -m optimization.run --awr --method gauss-newton --budget 8 --h 0.1 --target 3.8 7.0 -550 2.6 --tolerance 0.01 0.02 25 0.1 --output automation_runs/first-search.json
+```
+
+Choose `--method gradient-descent` for the same interface. Use `--start 0 0 0` to begin at the file geometry. The box is an example search region. It does not enforce fabrication rules. Inspect neighboring structures and track the same resonance across runs. A missing or failed simulation aborts the search. Every evaluated point has a unique `automation_runs/opt_*` folder with its candidate configuration.
 
 ## Optional single-candidate workflow
 
@@ -35,7 +62,7 @@ python automation/run_awr_simulation.py --config "$trial/awr.json"
 if ($LASTEXITCODE -ne 0) { throw 'Plan failed' }
 ```
 
-Inspect `qlro_parameters.json`, the cleaned GDS, `layout/awr_port_map.json` and `awr_step_plan.json` inside `$trial`. Verify the map resolves and all paths refer to this candidate. The default rebuild configuration uses a 5–8 GHz sweep. This exercise overrides it to 1–8 GHz because the qubit and coupling extraction use 1–4 GHz. The 10 MHz grid is a starting point. Test the sensitivity to grid spacing and mesh resolution.
+Inspect `qlro_parameters.json`, the cleaned GDS, `layout/awr_port_map.json` and `awr_step_plan.json` inside `$trial`. Verify the map resolves and all paths refer to this candidate. The default rebuild configuration uses a 5–8 GHz sweep. The optimizer overrides it to 1–8 GHz because the qubit and coupling extraction use 1–4 GHz. The 10 MHz grid is a starting point. Test the sensitivity to grid spacing and mesh resolution.
 
 The next command **starts AWR and requests a full EM solve**. Use it once the layout and port mapping are verified. It reuses the layout prepared above. A failed or stale simulation cannot supply an objective value.
 
@@ -47,4 +74,4 @@ python -c "from optimization.lab import METRICS, read_analysis; import sys; prin
 
 The reader follows [the windowed analysis](../qrab%28SQUID%29/Analysis/AWR_analysis_windowed.py) and [the base analysis](../qrab%28SQUID%29/Analysis/AWR_analysis.py). Keep the signed `chi` field in the project's kHz convention, which includes a factor of two. Check the definition against your desired shift. The κ/(2π) estimate in MHz uses `readout_mode_ReY` in siemens and `Cr` in farads. Confirm which losses and terminations the model includes before interpreting it as a physical linewidth.
 
-**Final exercise** · Once you trust the extraction, write a callable that performs those steps for a single x and returns four values in the same order as `practice(x)`. Log the input coordinates and candidate directory. Pass that callable to `CountCalls` with an explicit budget. Replace the example targets with your specifications. Start by repeating the baseline to estimate noise. If a perturbed response is comparable to that noise, revisit the step size or simulation resolution before starting either solver.
+Repeat the baseline to estimate noise before testing small geometry changes. Compare the response to the noise floor, refine the sweep and mesh, and validate the chosen mode and linewidth before committing to a larger simulation budget.
