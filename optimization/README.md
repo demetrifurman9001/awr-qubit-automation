@@ -1,6 +1,6 @@
 # Qubit geometry optimization lab
 
-Open [geometry_lab.ipynb](geometry_lab.ipynb) in VS Code or Jupyter. Select a Python kernel with NumPy and Matplotlib. **Run All** previews the exercises and reports which functions are unfinished. Start with the prediction in section 1. Write your code in the notebook and rerun the checks after each change.
+Open [geometry_lab.ipynb](geometry_lab.ipynb) in VS Code or Jupyter. Select a Python kernel with NumPy and Matplotlib. Press **Shift + Enter** to run one cell at a time. In section 1, run the examples and change just the marked numbers in **TRY IT** cells. The first **YOUR CODE** cell is in section 2. Run each **CHECK** cell unchanged after writing the function above it.
 
 From the repository root, a fresh environment can use
 
