@@ -30,13 +30,13 @@ _config = _load(PARAMETERS)
 BASE_UM = np.array([_config[group][field]["1"] for group, field in FIELDS])
 SCALE_UM = np.array([10., 1., 5.])
 START = np.zeros(3)
-# Synthetic, reachable targets for the exercise only.
+# Targets from the synthetic benchmark.
 TARGET = np.array([3.77575, 7.03492, -603.875, 2.727375])
 TOL = np.array([0.010, 0.020, 25., 0.1])
 
 
 def coordinates(x):
-    """Check the exercise box. It does not certify a fabricable geometry."""
+    """Check normalized bounds. Fabrication rules require separate validation."""
     x = np.asarray(x, dtype=float)
     if x.shape != (3,) or not np.isfinite(x).all() or np.any(np.abs(x) > 1):
         raise ValueError("Expected three finite normalized coordinates in [-1, 1].")
@@ -47,8 +47,8 @@ def geometry_um(x):
     return BASE_UM + SCALE_UM * coordinates(x)
 
 
-def practice(x):
-    """Invented smooth response surface. The coefficients are not fitted to AWR."""
+def synthetic(x):
+    """Polynomial benchmark with a known solution, independent of AWR data."""
     a, b, c = coordinates(x)
     return np.array([
         3.8 - .045*a + .005*b + .002*a*c,
@@ -60,7 +60,7 @@ def practice(x):
 
 class CountCalls:
     """Count every model call, including perturbed and rejected points."""
-    def __init__(self, model=practice, budget=1000):
+    def __init__(self, model=synthetic, budget=1000):
         self.model = model
         self.budget = budget
         self.calls = 0

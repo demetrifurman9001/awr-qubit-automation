@@ -200,6 +200,11 @@ def generate_qlro_dxf(
     )
     chip.save(wafer, drawCopyDXF=True, dicingBorder=False, center=True)
 
+    # Keep the generator's routing estimates separate from simulated observables.
+    lengths = getattr(chip, "readout_resonators", None)
+    if isinstance(lengths, dict) and lengths and all(isinstance(v, (int, float)) for v in lengths.values()):
+        write_json(layout_dir / "readout_lengths_um.json", lengths)
+
     dxf_path = layout_dir / f"{wafer_name}_CHIP_{chip_id}.dxf"
     if not dxf_path.exists():
         raise FileNotFoundError(f"Expected DXF was not created: {dxf_path}")
